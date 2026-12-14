@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}{% set mx=monthly|map(attribute='units_collected')|max %}{% set dm=dist[0].n %}<div class="wrap page"><h2>Blood Statistics</h2>
+<div class="cols"><div><h3>Units collected per month</h3>{% for m in monthly %}<div class="bar"><span style="width:60px">{{m.month}}</span><div style="width:{{(m.units_collected/mx*100)|int}}%"></div>{{m.units_collected}}</div>{% endfor %}</div>
+<div><h3>Donors by blood group</h3>{% for d in dist %}<div class="bar"><span style="width:40px">{{d.blood_group}}</span><div style="width:{{(d.n/dm*100)|int}}%"></div>{{d.n}}</div>{% endfor %}
+<h3 style="margin-top:24px">Donors by city</h3>{% for d in bycity %}<div class="bar"><span style="width:80px">{{d.city}}</span><div style="width:{{(d.n/bycity[0].n*100)|int}}%"></div>{{d.n}}</div>{% endfor %}
+<h3 style="margin-top:24px">Requests by status</h3>{% for r in reqs %}<span class="pill">{{r.status}}: {{r.n}}</span> {% endfor %}</div></div></div>{% endblock %}
