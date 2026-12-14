@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<div class="wrap page"><h2>Find a Donor</h2>
+<form class="f" method="get"><label>Blood group<select name="group"><option value="">Any</option>{% for x in groups %}<option {{'selected' if x==g}}>{{x}}</option>{% endfor %}</select></label>
+<label>City<select name="city"><option value="">Any</option>{% for x in cities %}<option {{'selected' if x==city}}>{{x}}</option>{% endfor %}</select></label>
+<label>&nbsp;<button class="btn">Search donors</button></label></form>
+<p>{{rows|length}} available donor(s) shown.</p>
+<div class="tbl"><table><tr><th>Name</th><th>Group</th><th>City</th><th>Area</th><th>Phone</th><th>Donations</th></tr>
+{% for r in rows %}<tr><td>{{r.name}}</td><td><span class="pill">{{r.blood_group}}</span></td><td>{{r.city}}</td><td>{{r.area}}</td><td>{{r.phone}}</td><td>{{r.total_donations}}</td></tr>
+{% else %}<tr><td colspan="6">No donors match. Try another city or blood group.</td></tr>{% endfor %}</table></div></div>{% endblock %}
