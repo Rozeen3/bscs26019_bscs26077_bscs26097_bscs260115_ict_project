@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BloodConnect{% endblock %}</title>
+<style>
+:root{--red:#b5121b;--dark:#8f0d15;--ink:#1c1416;--mute:#6b5d60;--pink:#fdf1f1;--line:#f0d9da}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-weight:800;font-size:22px}.logo b{color:var(--red)}.logo small{display:block;font-size:10px;font-weight:400;color:var(--mute)}
+nav{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}nav a{padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--red);color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;padding:12px 24px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--dark)}.btn.out{background:#fff;color:var(--red);border:1px solid var(--red)}
+.hero{background:linear-gradient(120deg,var(--pink),#fff 70%);padding:56px 0}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+h1{font-size:46px;line-height:1.1;margin:0 0 16px;letter-spacing:-1px}h1 span{color:var(--red)}
+.drop{width:220px;height:220px;background:var(--red);border-radius:50% 0 50% 50%;transform:rotate(45deg);display:grid;place-items:center;box-shadow:0 20px 40px rgba(181,18,27,.3)}
+.drop i{transform:rotate(-45deg);font-style:normal;color:#fff;font-size:90px;font-weight:700}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.card{background:var(--pink);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0 0 10px;color:var(--mute);font-size:14px}.card a{color:var(--red);font-weight:600;font-size:14px}
+.num{font-size:28px;font-weight:800}.lbl{color:var(--mute);font-size:13px}
+.page{padding:36px 0 60px}h2{font-size:26px;margin:0 0 18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.box{border:1px solid #ddd;border-radius:12px;padding:16px 8px;text-align:center}
+.box b{font-size:24px;display:block}.box small{display:block;color:var(--mute)}.box em{font-style:normal;font-size:12px;font-weight:700}
+.Available{background:#f1faf3;border-color:#bfe3c6}.Available em{color:#2e8b3d}
+.Limited{background:#fff6ec;border-color:#f2d3a8}.Limited em{color:#d9822b}
+.Critical{background:#fdeeee;border-color:#f0b3b3}.Critical em{color:var(--red)}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;background:var(--pink);padding:22px;border-radius:14px;border:1px solid var(--line)}
+label{font-size:13px;font-weight:600;display:grid;gap:5px}
+input,select{padding:10px;border:1px solid #d9c4c5;border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}th{text-align:left;background:var(--pink)}
+th,td{padding:10px;border-bottom:1px solid var(--line)}.tbl{overflow-x:auto}
+.flash{background:#f1faf3;border:1px solid #bfe3c6;color:#2e8b3d;padding:12px 16px;border-radius:10px;margin-bottom:16px}
+.warn{background:#fdeeee;border:1px solid #f0b3b3;padding:12px 16px;border-radius:10px;margin-bottom:16px}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}.bar div{background:var(--red);height:14px;border-radius:7px;min-width:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.pill{padding:2px 10px;border-radius:99px;font-size:12px;background:var(--pink);font-weight:600}
+footer{background:var(--ink);color:#d8c9cb;padding:24px 0;font-size:13px;text-align:center}
+@media(max-width:700px){h1{font-size:32px}.grid4{grid-template-columns:repeat(2,1fr)}.drop{display:none}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="/"><b>Blood</b>Connect<small>Connecting Blood Donors with Those in Need</small></a>
+<nav>{% set p=request.path %}
+<a href="/" class="{{'on' if p=='/'}}">Home</a><a href="/donors" class="{{'on' if p=='/donors'}}">Find a Donor</a>
+<a href="/register" class="{{'on' if p=='/register'}}">Become a Donor</a><a href="/request" class="{{'on' if p=='/request'}}">Request Blood</a>
+<a href="/stock" class="{{'on' if p=='/stock'}}">Blood Stock</a><a href="/stats" class="{{'on' if p=='/stats'}}">Statistics</a><a href="/about" class="{{'on' if p=='/about'}}">About Us</a></nav>
+<a class="btn" href="/request">Request Blood</a></div></header>
+{% with m=get_flashed_messages() %}{% if m %}<div class="wrap" style="padding-top:16px"><div class="flash">{{m[0]}}</div></div>{% endif %}{% endwith %}
+{% block body %}{% endblock %}
+<footer>BloodConnect · Blood Donation Coordination and Management System · Demo data is synthetic</footer>
+</body></html>
