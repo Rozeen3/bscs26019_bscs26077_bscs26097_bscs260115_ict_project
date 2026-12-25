@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<div class="wrap page"><h2>Request Blood</h2>
+{% if crit %}<div class="warn"><b>Low stock:</b> {{crit|join(', ')}} {{'is' if crit|length==1 else 'are'}} critically low. Please mark urgency honestly.</div>{% endif %}
+<form class="f" method="post"><label>Patient name<input name="patient" required></label>
+<label>Blood group<select name="blood_group">{% for x in groups %}<option>{{x}}</option>{% endfor %}</select></label>
+<label>Units needed<input name="units" type="number" min="1" max="10" value="1" required></label>
+<label>Hospital<select name="hospital_id">{% for h in hospitals %}<option value="{{h.hospital_id}}">{{h.name}} ({{h.city}})</option>{% endfor %}</select></label>
+<label>Urgency<select name="urgency"><option>Normal</option><option>Urgent</option><option>Critical</option></select></label>
+<label>Reason<select name="reason"><option>Surgery</option><option>Accident/Trauma</option><option>Thalassemia</option><option>Cancer treatment</option><option>Delivery/Maternity</option><option>Anemia</option><option>Dengue</option><option>Kidney dialysis</option></select></label>
+<label>Contact phone<input name="phone" required placeholder="0300-1234567"></label>
+<label>&nbsp;<button class="btn">Submit request</button></label></form>
+<h2 style="margin-top:34px;font-size:20px">Recent requests</h2><div class="tbl"><table><tr><th>ID</th><th>Group</th><th>Units</th><th>Hospital</th><th>Urgency</th><th>Status</th></tr>
+{% for r in recent %}<tr><td>{{r.request_id}}</td><td><span class="pill">{{r.blood_group}}</span></td><td>{{r.units_needed}}</td><td>{{r.hospital}}</td><td>{{r.urgency}}</td><td>{{r.status}}</td></tr>{% endfor %}</table></div></div>{% endblock %}

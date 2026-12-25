@@ -1,0 +1,32 @@
+hospital_id,name,city,province,type,phone,has_blood_bank,emergency_24_7
+H001,Mayo Hospital,Lahore,Punjab,Private/Trust,091-9910634,Yes,Yes
+H002,Jinnah Hospital,Lahore,Punjab,Public,091-8965563,Yes,Yes
+H003,Services Hospital,Lahore,Punjab,Private/Trust,081-7438757,Yes,Yes
+H004,Shaukat Khanum Memorial,Lahore,Punjab,Public,091-3273530,Yes,Yes
+H005,Sheikh Zayed Hospital,Lahore,Punjab,Private/Trust,051-3996281,Yes,Yes
+H006,Ittefaq Hospital,Lahore,Punjab,Public,042-6100311,Yes,Yes
+H007,Jinnah Postgraduate Medical Centre,Karachi,Sindh,Public,021-3987693,Yes,Yes
+H008,Civil Hospital,Karachi,Sindh,Private/Trust,051-5466093,Yes,Yes
+H009,Aga Khan University Hospital,Karachi,Sindh,Private/Trust,021-9574928,Yes,Yes
+H010,Liaquat National Hospital,Karachi,Sindh,Public,051-5378021,Yes,Yes
+H011,Indus Hospital,Karachi,Sindh,Private/Trust,091-3017496,Yes,Yes
+H012,Dow University Hospital,Karachi,Sindh,Public,042-6502874,Yes,Yes
+H013,PIMS,Islamabad,ICT,Public,091-5833866,Yes,Yes
+H014,Shifa International Hospital,Islamabad,ICT,Public,061-9993443,Yes,Yes
+H015,Polyclinic Hospital,Islamabad,ICT,Private/Trust,081-8339015,Yes,Yes
+H016,Holy Family Hospital,Rawalpindi,Punjab,Public,091-4249756,No,Yes
+H017,Benazir Bhutto Hospital,Rawalpindi,Punjab,Public,081-8574249,Yes,Yes
+H018,Rawalpindi Institute of Cardiology,Rawalpindi,Punjab,Public,091-5843720,Yes,Yes
+H019,Allied Hospital,Faisalabad,Punjab,Private/Trust,091-9173283,Yes,Yes
+H020,Faisalabad Institute of Cardiology,Faisalabad,Punjab,Public,021-8932495,Yes,Yes
+H021,Nishtar Hospital,Multan,Punjab,Private/Trust,061-5590805,Yes,Yes
+H022,Children's Hospital Multan,Multan,Punjab,Public,081-3714307,Yes,Yes
+H023,Lady Reading Hospital,Peshawar,KPK,Private/Trust,081-9355336,Yes,Yes
+H024,Khyber Teaching Hospital,Peshawar,KPK,Public,021-9296141,Yes,Yes
+H025,Hayatabad Medical Complex,Peshawar,KPK,Private/Trust,042-8521838,No,Yes
+H026,Civil Hospital Quetta,Quetta,Balochistan,Public,042-5306552,Yes,Yes
+H027,Bolan Medical Complex,Quetta,Balochistan,Public,061-7861640,Yes,Yes
+H028,Liaquat University Hospital,Hyderabad,Sindh,Private/Trust,081-5687971,Yes,Yes
+H029,DHQ Hospital Gujranwala,Gujranwala,Punjab,Public,042-5851762,Yes,Yes
+H030,Sialkot DHQ Hospital,Sialkot,Punjab,Public,081-5662396,Yes,Yes
+H031,Bahawal Victoria Hospital,Bahawalpur,Punjab,Public,042-7544773,Yes,Yes

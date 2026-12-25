@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><div class="wrap"><div>
+<h1>Every <span>Drop</span> Counts.<br>Every <span>Donor</span> Matters.</h1>
+<p style="font-size:18px;max-width:420px">Join our community and help save lives by donating blood or finding a donor.</p>
+<a class="btn" href="/register">Donate Blood</a> <a class="btn out" href="/donors">Find a Donor</a></div>
+<div class="drop"><i>+</i></div></div></section>
+<div class="wrap">
+<div class="row">
+<div class="card"><div class="num">{{ '{:,}'.format(s.units) }}</div><div class="lbl">Units Collected</div></div>
+<div class="card"><div class="num">{{ s.donors }}</div><div class="lbl">Registered Donors</div></div>
+<div class="card"><div class="num">{{ s.hospitals }}</div><div class="lbl">Hospitals Supported</div></div>
+<div class="card"><div class="num">24/7</div><div class="lbl">Emergency Support</div></div></div>
+<div class="row">
+<div class="card"><h3>Find a Donor</h3><p>Search available donors near you by blood group.</p><a href="/donors">Learn More →</a></div>
+<div class="card"><h3>Become a Donor</h3><p>Make a difference. Register to donate blood.</p><a href="/register">Learn More →</a></div>
+<div class="card"><h3>Request Blood</h3><p>Submit a request for blood in emergencies.</p><a href="/request">Learn More →</a></div>
+<div class="card"><h3>Blood Statistics</h3><p>Explore data and insights on blood donation.</p><a href="/stats">View Statistics →</a></div></div>
+<div class="cols" style="margin:30px 0 50px"><div><h2>Blood Donation Makes a Difference</h2>
+<p>A single donation can save up to 3 lives. Be the reason someone gets a second chance.</p><a class="btn" href="/register">Register as a donor</a></div>
+<div class="card" style="background:#fff"><h3>Quick Blood Availability</h3><div class="grid4">
+{% for x in stock %}<div class="box {{x.status}}"><b>{{x.blood_group}}</b><em>{{x.status}}</em></div>{% endfor %}</div>
+<p style="margin-top:14px"><a href="/stock">View All Blood Groups →</a></p></div></div></div>{% endblock %}

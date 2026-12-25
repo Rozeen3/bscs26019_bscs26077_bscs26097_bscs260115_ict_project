@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<div class="wrap page"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2>Blood Availability</h2>
+<select id="city"><option value="">All Cities</option>{% for c in cities %}<option>{{c}}</option>{% endfor %}</select></div>
+<div class="grid4" id="grid">Loading...</div>
+<p class="lbl">Limited = under 20 units per city. Critical = under 8 units per city.</p></div>
+<script>
+function load(c){fetch("/api/stock"+(c?"?city="+encodeURIComponent(c):"")).then(r=>r.json()).then(d=>{
+document.getElementById("grid").innerHTML=d.map(x=>`<div class="box ${x.status}"><b>${x.blood_group}</b><small>${x.units} units</small><em>${x.status}</em></div>`).join("")})}
+document.getElementById("city").onchange=e=>load(e.target.value);load("");</script>{% endblock %}
